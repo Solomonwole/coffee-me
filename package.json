@@ -16,7 +16,11 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:generate": "npm run db:generate -w @coffee-me/api",
+    "db:migrate": "npm run db:migrate -w @coffee-me/api",
+    "db:seed": "npm run db:seed -w @coffee-me/api",
+    "db:reset": "npm run db:reset -w @coffee-me/api"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
