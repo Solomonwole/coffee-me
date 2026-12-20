@@ -5,7 +5,7 @@ import globals from "globals";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["**/dist/**", "**/.next/**", "**/coverage/**"]),
+  globalIgnores(["**/dist/**", "**/.next/**", "**/coverage/**", "**/src/generated/**"]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
