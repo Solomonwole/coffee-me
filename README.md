@@ -5,7 +5,7 @@ Coffee ordering app: an Express API, a Next.js web app (front office and back of
 ## Requirements
 
 - Node.js 24 or later, npm 11 or later
-- Docker (from CM-10 onward)
+- Docker with Compose v2 (Docker Desktop includes both)
 
 ## Setup
 
@@ -13,6 +13,22 @@ Coffee ordering app: an Express API, a Next.js web app (front office and back of
 2. Install dependencies (this also turns on the git hooks): `npm install`
 3. Create your env file: `cp .env.example .env`
 4. Check everything works: `npm run lint && npm run typecheck`
+
+## Run locally with Docker
+
+```bash
+docker compose up --build
+```
+
+| Service | URL                                                   | Notes                                      |
+| ------- | ----------------------------------------------------- | ------------------------------------------ |
+| web     | http://localhost:3000                                 | Reloads on save                            |
+| api     | http://localhost:4000/health                          | Reloads on save, waits for db healthy      |
+| db      | `postgresql://coffee:coffee@localhost:5432/coffee_me` | Postgres 16, data kept in `db-data` volume |
+
+- Stop: `docker compose down` (keeps data). Wipe the database too: `docker compose down -v`.
+- Open psql: `docker compose exec db psql -U coffee -d coffee_me`
+- Build the production API image: `docker build -f apps/api/Dockerfile --target prod -t coffee-me-api:prod .`
 
 ## Project structure
 
